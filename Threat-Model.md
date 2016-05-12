@@ -3,39 +3,205 @@
 ## Threat Model Information
 
 Information related to the threat model and application.
-
-#### Application name
-Receipt Yourself
-
-#### Application version
-- 1.0
-
-#### Description
-- Receipt Yourself je web aplikacija namenjena manjoj kompaniji za manipulaciju ulaznih i izlaznih faktura.
-Ovo se radi preko izvoda koji se prima od banke i na osnovu stavki izvoda se zatvaraju fakture.
-Postojaće samo jedna grupa korisnika sistema - Poslodavci unutar kompanije.
-
-- Poslodavci će moći da:
-  1. se uloguju,
-  2. eksportuju razne dokumente,
-  3. importuju ulazne fakture i izvode.
-
-#### Document Owner
-- Nikola Đuza
-
-#### Participants
-- Vladimir Besermenji,
-- Aleksandar Bošnjak
-
-#### Reviewer
-- ?
-
+<table>
+  <tr>
+    <th colspan="2">Threat Model Information</th>
+  </tr>
+  <tr>
+    <td>Application name</td>
+    <td>Receipt Yourself</td>
+  </tr>
+  <tr>
+    <td>Application version</td>
+    <td>1.0</td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>Receipt Yourself je web aplikacija namenjena manjoj kompaniji za manipulaciju ulaznih i izlaznih faktura. Ovo se radi preko izvoda koji se prima od banke i na osnovu stavki izvoda se zatvaraju fakture. Postojaće samo jedna grupa korisnika sistema - Poslodavci unutar kompanije.<br>  Poslodavci će moći da:<br>    - se uloguju,<br>    - eksportuju razne dokumente,<br>    - importuju ulazne fakture i izvode.</td>
+  </tr>
+  <tr>
+    <td>Document Owner</td>
+    <td>Nikola Đuza</td>
+  </tr>
+  <tr>
+    <td>Participants</td>
+    <td>Vladimir Besermenji, Aleksandar Bošnjak</td>
+  </tr>
+  <tr>
+    <td>Reviewer</td>
+    <td>?</td>
+  </tr>
+</table>
 
 ## External Dependencies
 
-1. Aplikacija će raditi na Linux serveru na [Heroku](https://www.heroku.com/) platformi.
-2. Baza podataka će biti PostgreSQL i konekciju sa aplikacijom će vršiti sama Heroku platforma.
-3. Komunikacija sa aplikacijom će se vršiti preko HTTPS-a
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Aplikacija će raditi na Linux serveru na <a href="https://www.heroku.com/">Heroku</a> platformi.</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Baza podataka će biti PostgreSQL i konekciju sa aplikacijom će vršiti sama Heroku platforma.</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Komunikacija sa aplikacijom će se vršiti preko HTTPS-a.</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Komunikacija Rails aplikacija sa Angular aplikacijom će se vršiti unutar jednog servera.</td>
+  </tr>
+</table>
 
 ## Entry Points
 
+<table class="tg">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Trust Levels</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>HTTPS port</td>
+    <td>Sve stranice će biti dostupne preko HTTPS-a</td>
+    <td>(1) Anonimni korisnik<br>(2) Korisnik sa validnim kredencijalima<br>(3) Korisnik sa invalidnim kredencijalima</td>
+  </tr>
+  <tr>
+    <td>1.1</td>
+    <td>Landing page aplikacije</td>
+    <td>Kad se pristupi aplikaciji, prvo što se vidi je glavna strana.</td>
+    <td>(1) Anonimni korisnik<br>(2) Korisnik sa validnim kredencijalima<br>(3) Korisnik sa invalidnim kredencijalima</td>
+  </tr>
+  <tr>
+    <td>1.2</td>
+    <td>Login stranica</td>
+    <td>Pre nego što korisnik može bilo šta da uradi, mora prvo da se uloguje u aplikaciju.</td>
+    <td>(1) Anonimni korisnik<br>(2) Korisnik sa validnim kredencijalima<br>(3) Korisnik sa invalidnim kredencijalima</td>
+  </tr>
+  <tr>
+    <td>1.2.1</td>
+    <td>Logika logovanja</td>
+    <td>Logika uzima kredencijale i šalje ih backendu gde se proveravaju sa postojećim kredencijalima u bazi.</td>
+    <td>(2) Korisnik sa validnim kredencijalima<br>(3) Korisnik sa invalidnim kredencijalima</td>
+  </tr>
+  <tr>
+    <td>1.3</td>
+    <td>Import dokumenata</td>
+    <td>Korisnik će moći da importuje JSON fajlove u aplikaciju za dalju analizu.</td>
+    <td>(2) Korisnik sa validnim kredencijalima</td>
+  </tr>
+  <tr>
+    <td>1.3.1</td>
+    <td>Import ulaznih faktura</td>
+    <td>Korisnik bira iz fajl sistema fakturu koju želi da importuje u aplikaciju</td>
+    <td>(2) Korisnik sa validnim kredencijalima</td>
+  </tr>
+  <tr>
+    <td>1.3.2</td>
+    <td>Import izvoda</td>
+    <td>Korisnik importuje izvod koji je primio od banke</td>
+    <td>(2) Korisnik sa validnim kredencijalima</td>
+  </tr>
+</table>
+## Assets
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Trust Levels</th>
+  </tr>
+  <tr>
+    <td>1.</td>
+    <td>Korisnici</td>
+    <td>Informacije o korisnicima</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>1.1</td>
+    <td>Korisnički kredencijali</td>
+    <td>Kredencijali za logovanje na sistem</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>1.2</td>
+    <td>Informacije o kompaniji</td>
+    <td>Osnovne informacije o kompaniji</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>1.3</td>
+    <td>Lični podaci korisnika</td>
+    <td>Osnovne informacije o korisniku</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>1.4</td>
+    <td>Detalji poslovanja kompanije</td>
+    <td>Kome plaća račune i ko plaća njoj račune</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2.</td>
+    <td>Aplikacija</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2.1</td>
+    <td>Login sesija</td>
+    <td>Sesija koju dobija korisnik prilikom loginovanja</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2.1.1</td>
+    <td>Authentication token</td>
+    <td>Token koji mu se dodeljuje i pripaja sesiji</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2.2</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
+
+## Trust Levels
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Anonimni Web korisnik</td>
+    <td>Korisnik koji se konektovao na aplikaciju ali nije uneo kredencijale</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Korisnik sa validnim kredencijalima</td>
+    <td>Korisnik koji je uneo postojeće kredencijale</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Korisnik sa invalidnim kredencijalima</td>
+    <td>Korisnik koji pokušava da se uloguje sa invalidnim kredencijalima</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Administrator sajta</td>
+    <td>Korisnik koji ima administratorska prava</td>
+  </tr>
+</table>
+
+## Data Flow Diagrams
