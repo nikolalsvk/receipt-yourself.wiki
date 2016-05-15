@@ -132,8 +132,8 @@ Information related to the threat model and application.
   </tr>
   <tr>
     <td>1.2</td>
-    <td>Informacije o kompaniji</td>
-    <td>Osnovne informacije o kompaniji</td>
+    <td>Pravila kompanije, planovi i procedure</td>
+    <td>Osnovna pravila planovi i procedure koje propisuje preduzeće. Na osnovu njih mogu se utvrditi uloge u firmi i kritični poslovni procesi.</td>
     <td></td>
   </tr>
   <tr>
@@ -144,8 +144,14 @@ Information related to the threat model and application.
   </tr>
   <tr>
     <td>1.4</td>
-    <td>Detalji poslovanja kompanije</td>
-    <td>Kome plaća račune i ko plaća njoj račune</td>
+    <td>Informacije o finansijskom poslovanju firme</td>
+    <td>Transakcije povezane sa preduzećem. Bankovni računi preduzeća, poslovnih partnera, kao i preostali osetljivi podaci finansijske kartice preduzeća.</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>1.5</td>
+    <td>Podaci o poslovnim partnerima</td>
+    <td>Detalji vezani za kupovinu/nabavku sa poslovnim partnerom <i>(iznos, količina, dostupnost na tržištu).</i></td>
     <td></td>
   </tr>
   <tr>
