@@ -211,3 +211,5 @@ Information related to the threat model and application.
 </table>
 
 ## Data Flow Diagrams
+
+![model_check_point](https://cloud.githubusercontent.com/assets/15141614/15323516/b6faf238-1c42-11e6-87f5-b7e35218dacd.png)
