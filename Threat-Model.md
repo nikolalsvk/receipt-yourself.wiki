@@ -211,5 +211,6 @@ Information related to the threat model and application.
 </table>
 
 ## Data Flow Diagrams
+[Izveštaj Microsoft Thread Modeling Tool-a](https://raw.githubusercontent.com/nikolalsvk/receipt-yourself/master/security/report_v1.4.htm)
+![Data Flow Diagram](https://cloud.githubusercontent.com/assets/15141614/15432888/5012bfa4-1eb0-11e6-804b-2df7fa18c103.png)
 
-![model_check_point](https://cloud.githubusercontent.com/assets/15141614/15323516/b6faf238-1c42-11e6-87f5-b7e35218dacd.png)
