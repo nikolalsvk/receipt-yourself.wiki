@@ -17,7 +17,9 @@ Information related to the threat model and application.
   </tr>
   <tr>
     <td>Description</td>
-    <td>Receipt Yourself je web aplikacija namenjena manjoj kompaniji za manipulaciju ulaznih i izlaznih faktura. Ovo se radi preko izvoda koji se prima od banke i na osnovu stavki izvoda se zatvaraju fakture. Postojaće samo jedna grupa korisnika sistema - Poslodavci unutar kompanije.<br>  Poslodavci će moći da:<br>    - se uloguju,<br>    - eksportuju razne dokumente,<br>    - importuju ulazne fakture i izvode.</td>
+    <td>Receipt Yourself je web aplikacija namenjena manjim kompanijama za manipulaciju ulaznih i izlaznih faktura. Ovo se radi preko izvoda koji se prima od banke i na osnovu stavki izvoda se zatvaraju fakture. Glavna grupa korisnika sistema - Poslodavci unutar kompanije.<br>  Poslodavci će moći da:<br>    - se uloguju,<br>    - eksportuju razne dokumente,<br>    - importuju ulazne fakture i izvode.<br>
+Aplikaciju ce koristiti vise manjih kompanija (preduzeca), sa dosta poslodavaca unutar njih.
+    </td>
   </tr>
   <tr>
     <td>Document Owner</td>
@@ -29,7 +31,7 @@ Information related to the threat model and application.
   </tr>
   <tr>
     <td>Reviewer</td>
-    <td>?</td>
+    <td>Nikola Luburic</td>
   </tr>
 </table>
 
@@ -207,6 +209,36 @@ Information related to the threat model and application.
     <td>4</td>
     <td>Administrator sajta</td>
     <td>Korisnik koji ima administratorska prava</td>
+  </tr>
+</table>
+
+## External Entities Dependencies Rating
+
+<table>
+  <tr>
+    <th>Rank</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Case of Failure</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Veza sa poslodavcem (korisnikom sa validnim kredencijalima)</td>
+    <td>Importovanje dokumenata potrebnih za poslovnu logiku</td>
+    <td>Aplikacija bi postala skoro beskorisna, nemogucnost importovanja dokumenata bi svela
+funkcionalnost aplikacije na minimum.</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Veza sa bankom</td>
+    <td>Import dnevnog izvoda iz banke</td>
+    <td>Da se narusi veza sa bankom, korisnici ne bi mogli da izvrsavaju zakljucivanje faktura.</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Veza sa anonimnim korisnikom</td>
+    <td>Mogucnost napada na Login formu</td>
+    <td>Veliki broj anonimnih korisnika mogu napasti Login formu i time dovesti do DOS-a ili DDOS-a. Ovo bi ucinilo aplikaciju neupotrebljivom neko vreme dok se ne resi overload.</td>
   </tr>
 </table>
 
