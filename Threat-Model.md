@@ -246,3 +246,5 @@ funkcionalnost aplikacije na minimum.</td>
 [Izveštaj Microsoft Thread Modeling Tool-a](https://raw.githubusercontent.com/nikolalsvk/receipt-yourself/master/security/report_v1.4.htm)
 ![Data Flow Diagram](https://cloud.githubusercontent.com/assets/15141614/15432888/5012bfa4-1eb0-11e6-804b-2df7fa18c103.png)
 
+## Threat identification and analyze
+![security_diagrams](https://cloud.githubusercontent.com/assets/15141614/15816198/0544074c-2bd2-11e6-9af6-cabfb87aa995.png)
