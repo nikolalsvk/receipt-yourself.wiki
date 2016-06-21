@@ -247,4 +247,5 @@ funkcionalnost aplikacije na minimum.</td>
 ![Data Flow Diagram](https://cloud.githubusercontent.com/assets/15141614/15432888/5012bfa4-1eb0-11e6-804b-2df7fa18c103.png)
 
 ## Threat identification and analyze
+![tax_evasion](https://cloud.githubusercontent.com/assets/15141614/16237646/a6ff0ee4-37dd-11e6-8396-ee7c917143cd.png)
 ![security_diagrams](https://cloud.githubusercontent.com/assets/15141614/15816198/0544074c-2bd2-11e6-9af6-cabfb87aa995.png)
