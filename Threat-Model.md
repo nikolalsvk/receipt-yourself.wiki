@@ -242,8 +242,41 @@ funkcionalnost aplikacije na minimum.</td>
   </tr>
 </table>
 
+## Threat identification and ranking
+
+<table>
+  <tr>
+    <th>Threat rank</th>
+    <th>Threat identification</th>
+    <th>Possible attacker</th>
+    <th>Possible damage</th>
+    <th>Solution</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Utaja poreza(pogrešno vođenje knjige - zanemarivanje naplate PDV-a).</td>
+    <td>Nestručan zaposleni u firmi, ili neovlašćeno eskterno lice.</td>
+    <td>Zatvaranje celog preduzeća od strane pravnog lica, i krivične tužbe na račun firme.</td>
+    <td>Redovno proveravanje log-ova baze podataka. Obučavanje i periodično kontrolisanje rada zaposlenih.</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Modifikovane porudžbine eksternih klijenata</td>
+    <td>Maliciozan učesnik u komunikaciji između sistema i eksternih entiteta.</td>
+    <td>Porudžbine eksternih entiteta mogu da budu presretnute i modifikovane, i na taj način mogu da naruše celokupan proces poslovanja kao i odnose između preduzeća i samu reputaciju preduzeća.</td>
+    <td>Potpisivanje porudžbina od strane eksternih entiteta, i provera. HTTPS komunikacija.</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Brisanje svih podataka iz baze podataka</td>
+    <td>Neovlašćeno eksterno lice, ili nestručan zaposleni</td>
+    <td>Sve informacije o dosadašnjem poslovanju firme bi se izgubile, firma ne bi mogla da potvrdi svoj legalan rad poreskoj inspekciji, i sledilo bi zatvaranje preduzeća.</td>
+    <td>Vremenski periodično formiranje backup-ova baze podataka kako bi sačuvali bar jedan glavni noseći deo informacija o poslovanju preduzeća.</td>
+  </tr>
+</table>
+
 ## Data Flow Diagrams
-[Izveštaj Microsoft Thread Modeling Tool-a](https://raw.githubusercontent.com/nikolalsvk/receipt-yourself/master/security/report_v1.4.htm)
+[Izveštaj Microsoft Threat Modeling Tool-a](https://raw.githubusercontent.com/nikolalsvk/receipt-yourself/master/security/report_v1.4.htm)
 ![Data Flow Diagram](https://cloud.githubusercontent.com/assets/15141614/15432888/5012bfa4-1eb0-11e6-804b-2df7fa18c103.png)
 
 ## Threat identification and analyze
