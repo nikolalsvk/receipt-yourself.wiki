@@ -254,20 +254,13 @@ funkcionalnost aplikacije na minimum.</td>
   </tr>
   <tr>
     <td>1</td>
-    <td>Utaja poreza(pogrešno vođenje knjige - zanemarivanje naplate PDV-a).</td>
-    <td>Nestručan zaposleni u firmi, ili neovlašćeno eskterno lice.</td>
-    <td>Zatvaranje celog preduzeća od strane pravnog lica, i krivične tužbe na račun firme.</td>
-    <td>Redovno proveravanje log-ova baze podataka. Obučavanje i periodično kontrolisanje rada zaposlenih.</td>
-  </tr>
-  <tr>
-    <td>2</td>
     <td>Modifikovane porudžbine eksternih klijenata</td>
     <td>Maliciozan učesnik u komunikaciji između sistema i eksternih entiteta.</td>
     <td>Porudžbine eksternih entiteta mogu da budu presretnute i modifikovane, i na taj način mogu da naruše celokupan proces poslovanja kao i odnose između preduzeća i samu reputaciju preduzeća.</td>
     <td>Potpisivanje porudžbina od strane eksternih entiteta, i provera. HTTPS komunikacija.</td>
   </tr>
   <tr>
-    <td>3</td>
+    <td>2</td>
     <td>Brisanje svih podataka iz baze podataka</td>
     <td>Neovlašćeno eksterno lice, ili nestručan zaposleni</td>
     <td>Sve informacije o dosadašnjem poslovanju firme bi se izgubile, firma ne bi mogla da potvrdi svoj legalan rad poreskoj inspekciji, i sledilo bi zatvaranje preduzeća.</td>
@@ -280,5 +273,4 @@ funkcionalnost aplikacije na minimum.</td>
 ![Data Flow Diagram](https://cloud.githubusercontent.com/assets/15141614/15432888/5012bfa4-1eb0-11e6-804b-2df7fa18c103.png)
 
 ## Threat identification and analyze
-![tax_evasion 1](https://cloud.githubusercontent.com/assets/15141614/16237781/33b14b68-37de-11e6-978b-17371d6ea390.png)
 ![security_diagrams](https://cloud.githubusercontent.com/assets/15141614/15816198/0544074c-2bd2-11e6-9af6-cabfb87aa995.png)
