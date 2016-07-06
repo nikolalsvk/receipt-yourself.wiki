@@ -275,3 +275,4 @@ funkcionalnost aplikacije na minimum.</td>
 ## Threat identification and analyze
 ![security_diagrams](https://cloud.githubusercontent.com/assets/15141614/15816198/0544074c-2bd2-11e6-9af6-cabfb87aa995.png)
 ![sql_injection](https://cloud.githubusercontent.com/assets/15141614/16589209/6355a91e-42d2-11e6-9d9d-f2478da7b2d8.png)
+![untitled diagram](https://cloud.githubusercontent.com/assets/15141614/16622973/5c63fc62-439c-11e6-9ab0-e8b840f9b121.png)
