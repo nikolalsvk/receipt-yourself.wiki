@@ -9,7 +9,15 @@
 ## 7. Missing Function Level Access Control
 
 ## 6. Sensitive Data Exposure
+U okviru razmatranog sistema, pod osetljive podatke spadaju:
+* računi poslovih parnetra/razmatranog preduzeća
+* spisak transakcija(porudžbina/potražnje) između posmatranog preduzeća i poslovnih partnera
+* spisak faktura, koje primamo ili koje izdajemo
 
+Pošto razmatrani sistem mrežno komunicira sa eksternim entitetima kao što su banka i poslovni partneri, kako neko ne bi prisluškivao(`sniffing`) poverljive podatke koje smo naveli, potrebno je enkriptovati komunikaciju. Komunikacija između eksternog entiteta i našeg preduzeća implementirana je preko HTTPS protokola, čime se garantuje tajnost informacija, i nemogućnost da se `cipher-text` pretvori u `plain-text` u nekom razumnom vremenu. Međutim kako smo spomenuli u analizi pod brojem 5. `debugging mode` na glavnom back-end-u aplikacije nije isključen i korisnik ima mogućnosti da vidi spisak svih ruta, gde je uz pojedine akcije u mogućnosti da dođe do nama važnih poverljivih podataka. 
+Primer otkrivanja takvih podataka je predstavljen u 2 koraka:
+1. Korisnik šalje zahtev `http://localhost:3000/neki_nepostojeci_url` kako bi dobio informacije o svim rutama koje aplikacija podržava.
+2. Sada je samo neophodno uočiti rute koje vode ka resursima od interesa, i u zavisnosti od toga poslati novi zahtev. Npr. ako želimo da imamo spisak svih ulaznih faktura izdatih od strane poslovnih partnera poslaćemo get zahtev sa web browser-om na URL `https://localhost:3001/api/input_invoices` gde ćemo dobiti spisak svih izdatih faktura u JSON formatu.
 
 ## 5. Security Misconfiguration
 Podešavanje samog servera je nekada dostupno developer-u npr. ukoliko imamo pristup računaru na kom je pokrenut server tada je neophodno proći kroz dobro poznate check-list-e. Pošto je server pokrenut na Ubuntu 15.0, neophodno je ispoštovati određene procedure. [Lynis](https://cisofy.com/lynis/) je alat za proveravanje sigurnostih postavki sistema. Pokrenuta je pretraga operativnog sistema sa `./lynis audit system`, gde su dobijeni odgovarajući [rezultati](https://ybin.me/p/b2c23a960be5990b#uBUEeNBmyfZ0wqClT1LN3xFxZhr3tM+C/3+EOfWJzr0=). Detaljnija analiza sistema koji je deploy-ovan na heroku nije omogućena pošto je heroku PaaS, pa je korišćen online alat [SSL Server](https://www.ssllabs.com/ssltest/), gde su dobijeni sledeći [rezultati] (https://www.ssllabs.com/ssltest/analyze.html?d=receipt-yourself.herokuapp.com). 
