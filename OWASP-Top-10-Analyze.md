@@ -2,6 +2,66 @@
 
 ## 10. Unvalidated Redirects and Forwards
 
+U web aplikacijama je često potrebna mogućnost dinamničke redirekcije korisnika u zavisnosti od podataka koje je uneo u aplikaciju. Da razjasnimo, dinamička redirekcija podrazumeva da je klijent uneo URL kao parametar unutar requesta aplikaciji. Kada aplikacija primi request, korisnik je redirektovan na URL naznačen u requestu. 
+Na primer: 
+
+```
+http://www.primer.com/redirect?url=http://www.primer_neki_drugi_sajt.com/reklame
+```
+Request od gore bi redirektovao korisnika na http://www.primer_neki_drugi_sajt.com/reklame . Ovde bi bezbednosni problem bio taj da se iskoristi poznata marka organizacije da bi se phish-ovao korisnik i prevario da poseti nebezbedan sajt, u nasem slucaju http://www.primer_neki_drugi_sajt.com/reklame
+
+Ukoliko nemamo neki custom helper koji bi nam pomogao da se izborimo sa ovim, ili whitelist, sledeci pristup bi bio u redu:
+
+```
+ begin
+   if path = URI.parse(params[:url]).path
+     redirect_to path
+   end
+ rescue URI::InvalidURIError
+   redirect_to '/'
+ end
+```
+
+Ukoliko baš moramo da match-ujemo input korisnika sa listom odobrenih sajtova ili TLD-ova sa regularnim izrazima, common sense bi bio da iskoristimo neku biblioteku kao što je URI.parse da bi dobili host-a i njegovu vrednost provukli kroz regularan izraz. 
+Ukoliko ti regularni nisu napisani kako treba, postoji šansa da napadač zaobiđe validaciju (ali to nije security issue Rails-a).
+
+Primer:
+
+```
+   require ‘uri’
+   host = URI.parse(“#{params[:url]}”).host
+   validation_routine(host) if host
+   def validation_routine(host)
+       # regexp po kojem validiramo
+       # takođe bi bilo dobro uporediti sa nekim whitelist-om
+   end
+```
+
+Takođe, redirekcija bez provere parametra bi mogla da dovede do XSS-a.
+
+Primer:
+
+```
+   redirect_to params[:to]
+   
+   http://primer.com/redirect?to[status]=200&to[protocol]=javascript:alert(0)//
+```
+
+Tako da bi očigledno rešenje za ovu ranjivost bilo da se TLD-ovi definišu statički, ili mapiraju na hash.
+
+Primer:
+```
+   OKEJ_URL_OVI = {
+       ‘okej_url_1’ => “https://www.primer.com/fine_pare”,
+       ‘okej_url_2’ => “https://www.primer_2.com/okej_url”
+   }
+
+  def redirect
+      url = OKEJ_URL_OVI[“#{params[:url]}”]
+      redirect_to url if url
+  end
+```
+
 ## 9. Using Components With Known Vulnerabilities
 
 U 92 gem-a koja koristimo u api-ju pronadjeno je 10 ranjivosti:
