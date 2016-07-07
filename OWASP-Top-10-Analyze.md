@@ -39,3 +39,8 @@ je primer biblioteke koja štiti kontrolere od neovlašćenog pristupa.
 ## 2. Broken Authentication and Session Management
 
 ## 1. Injection
+
+#### References:
+ - [Ruby On Rails CheatsSheet](https://www.owasp.org/index.php/Ruby_on_Rails_Cheatsheet)
+ - [IBM OWASP Top 10 vulnerabilities](http://www.ibm.com/developerworks/library/se-owasptop10/)
+ - [Official OWASP Top 10 - 2013](https://www.owasp.org/index.php/Top_10_2013-Top_10)
