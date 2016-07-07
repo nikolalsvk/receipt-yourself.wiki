@@ -28,6 +28,8 @@ Lako se može uočiti da `debugging mode` nije isključen što daje uvid napada�
 Onemogućen je pristup izlistavanja sadržaja direktorijuma(standardno file-system pretraživanje), zbog definisanih pravila pristupa resursima pomenutih u analizi pod 4.
 Aplikacija neće raditi sa stream-ovanjem pa bi bilo poželjno isključiti `UserDatagram Protocol` zbog potecijalnog DDOS napada.
 
+Koristiti `Principle of Least Privilege` što znači da treba isključiti sve funkcionalnosti po `default`-u, a uključiti samo one koje su nam neophodne. Ukoliko nismo sigurni, pustimo sistem da funkcioniše, pa ćemo kroz samo funkcionisanje sistema biti u mogućnosti da zaključimo koje su nam funkcionalnosi vitane za pravilan rad sistema.
+
 ## 4. Insecure Direct Object References
 Rails po `default`u koristi RESTFul URI strukturu za pristup resursima, definisanu u datoteci `conf/routes.rb`. Zbog konfiguracije pristupa resursa(definisanjem ruta u prethodno navedenoj datoteci) onemogućen je direktan pristup resursima koji nisu opisani rutama. Dakle onemogućen je direktni pristup datotekama npr: `https://localhost:3001/config/routes.rb` ili navigacija putem file system-a `https://localhost:3001/../some_file.dat`.
 
