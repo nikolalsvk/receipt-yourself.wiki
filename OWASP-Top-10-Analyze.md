@@ -75,10 +75,66 @@ Ovo smo postigli stavljajući:
   class RandomController < ApplicationController
     before_filter :authenticate_user
 ```
-Filter pre svake akcije proverava da li je pravi korisnik ulogovan.
+Filter pre svake akcije proverava da li je pravi korisnik ulogovan. Ako korisnik nije ulogovan, redirektujemo
+ga na 404 stranicu.
+
 ## 1. Injection
+#### Command Injection
+Ruby ima funkciju `eval` koja može biti jako opasna i može dovesti do lakog command injectiona unutar aplikacije. `eval` funkcija evaluira string koji joj je prosleđen u Ruby kod. Ovo može biti veoma opasno.
+
+Takođe postoji i funkcija preko kojeg možemo pozivati sistemske komande zvana `System`. Ovoj funkciji možemo proslediti bilo kakve komande koje operativni sistem ispod aplikacije može da izvrši. Takođe postoji i `Kernel` klasa sa svojom `#exec` metodom koja radi sličnu stvar sa kernelom ispod aplikacije.
+
+```
+  eval("ruby code here")
+  System("os command here")
+  Kernel.exec("os command here")
+``` 
+Iako su ovi pozivi veoma moćni, korišćenje se ne preporučuje i uglavnom je veoma loša ideja. Preporuka je da se ne koriste ako je moguće.
+Ako baš moraju da se koriste preporučuje se da se napravi whitelist komandi koje su dozvoljene za izvršavanje i
+da se radi provera komande pre nego što se izvrši.
+
+#### SQL Injection
+Rails se obično koristi sa ORM-om (Object Relationship Mapping) koji se zove `ActiveRecord`. `ActiveRecord`
+je odlično zaštićen od SQL Injection napada, mada se često dešava da početnici pišu kod uz pomoć koga je veoma
+lako izvršiti ovaj napad.
+
+Klasični primer lošeg koda je kad upitima direktno prosledimo neobrađene parametre koji su stigli sa klijentske strane.
+
+U primeru ispod vidimo kako se upitu direktno prosleđuje parametar `id`. Ovo dozvoljava
+korisniku da prosledi bilo koji string unutar `id` parametra i tako korumpira našu bazu podataka.
+```
+params[:id] = "admin = 't'"
+User.find_by params[:id]
+```
+Ovo će dati sledeći SQL:
+```
+Query
+  SELECT "users".* FROM "users" WHERE (admin = 't') LIMIT 1
+Result
+  #<User id: 30, name: "Admin", password: "supersecretpass", age: 25, admin: true, created_at: "2016-01-19 16:12:11", updated_at: "2016-01-19 16:12:11">
+```
+tj. na lak način smo dobili korisnika koji je admin aplikacije.
+
+Ovo možemo sprečiti koristeći AREL rešenje:
+```
+User.find_by("id = ?", params[:id])
+```
+ili
+```
+User.find_by_id params[:id]
+```
+
+U Rails-u se lako može pogrešiti i napisati SQL Injection friendly kod zbog velike količine
+sintaksnog šećera koji je uveden u `ActiveRecord`. Na ovaj način programeri zaboravljaju šta se dešava
+ispod sintakse koje kucaju tj. kakvi SQL upiti se formiraju na osnovu njihovo koda. Ovo se može sprečiti
+edukacijom i pregledom najčešćih grešaka u pisanju koda koji dovlači nešto iz baze podataka. Dobro mesto
+za početak je [Rails SQL Injection](http://rails-sqli.org/) sajt koji predstavlja najčešće greške koje se
+javljaju u kucanju takvog koda.
 
 #### References:
  - [Ruby On Rails CheatsSheet](https://www.owasp.org/index.php/Ruby_on_Rails_Cheatsheet)
  - [IBM OWASP Top 10 vulnerabilities](http://www.ibm.com/developerworks/library/se-owasptop10/)
  - [Official OWASP Top 10 - 2013](https://www.owasp.org/index.php/Top_10_2013-Top_10)
+ - [Rails SQL Injection](http://rails-sqli.org/)
+ - [Devise token auth](https://github.com/lynndylanhurley/devise_token_auth)
+ - [Ruby on Rails Security Guide](http://guides.rubyonrails.org/security.html)
