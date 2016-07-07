@@ -158,7 +158,31 @@ U 92 gem-a koja koristimo u api-ju pronadjeno je 10 ranjivosti:
 
 ## 8. Cross-Site Request Forgery
 
+Rails ima ugrađenu podršku za CSRF tokene. Da bi se ona omogućila potrebno je u Application controller-u uraditi sledeće:
+
+```
+   class ApplicationController < ActionController::Base
+       protect_from_forgery
+```
+
+Iako Rails već poseduje gore navedenu podršku za CSRF tokene, zbog toga što je naša aplikacija samo API koristimo devise_token_auth u bekendu i ng-token-auth. 
+
 ## 7. Missing Function Level Access Control
+
+U Railsu se ovo obično dešava ukoliko filteri na nivou kontrolera nisu podešeni kako treba.
+Na primer, ukoliko neko ko nije ulogovan ne sme da pristupi određenim akcijama kontrolera, a nije setovan odgovarajuci filter, doći će do toga da korisnik bez prava pristupa pristupi određenim akcijama kojima ne bi trebao da ima pristup.
+
+Primer jednog filtera:
+
+```
+before_filter :authenticate_user!
+```
+
+Ovaj filter možemo iskoristiti na dva načina:
+* Zaštititi celu aplikaciju tako što će se on postaviti u ApplicationController i skipovati ga samo tamo gde je potrebno
+* Stavljati ga u svaki kontroler i skipovati akcije koje ne zelimo da zastitimo.
+
+Takođe, ukoliko radimo na aplikaciji koja ima više tipova korisnika (admin i običan korisnik) moramo se osigurati da tip korisnika koji je nižeg nivoa nema pristupa akcijama i metodama korisnika višeg nivoa. To možemo sprečiti proverom tipa korisnika uz pomoć npr CanCanCan gem-a.
 
 ## 6. Sensitive Data Exposure
 U okviru razmatranog sistema, pod osetljive podatke spadaju:
