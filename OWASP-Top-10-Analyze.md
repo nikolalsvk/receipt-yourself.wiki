@@ -37,9 +37,45 @@ Konkretno svi korisnici ovog sistema pripadaju istoj grupi korisnika(sa istim pr
 je primer biblioteke koja štiti kontrolere od neovlašćenog pristupa.
 
 ## 3. Cross-Site Scripting
+Prevencija CSS-a je podržana u Rails-u od verzije 3.0. Kada se određeni string prikazuje u view delu aplikacije,
+on biva automatski sanitiziran. Naravno, postoje slučajevi kada se ovo može zaobići, a obično je greška programera!
+```
+  <%= raw @product.name %>   
+  <%= @product.name.html_safe %> # ovo je primer kako ne treba raditi!
+  <%= content_tag @product.name %>
+```
+Ovo se dešava kada želimo klijentu da omogućimo "Rich text editing", tj. kada klijentu omogućimu da unosi HTML
+tagove unutar input polja. Da bismo podržali ovaj feature, i ostavili mogućnost korisnicima da unose HTML
+sadržaj, trebali bismo to omogućiti preko nekih drugim "markup" jezika kao što su Markdown ili Textile.
+Ako baš ne možemo da sprečimo korisnika da unosi HTML, Rails ima metodu `#sanitize` ali ni ovo nije kompletno rešenje.
+
+Za view deo koji je pisan u Angularu možemo koristiti kombinaciju `ng-bind` directive za input polja. Na ovaj
+način, sav sadržaj koji se nađe unutar input polja sa `ng-bind` atributom će biti provučen kroz Angular-ov
+filter `sanitize` koji će sanitizirati svaki maliciozan HTML koji je korisnik uneo.
 
 ## 2. Broken Authentication and Session Management
 
+#### Session Management
+Ugrađeno ponašanje Rails-a je da koristi sesiju baziranu na korisničkom Cookie-ju (sesija se čuva u cookie-ju). Ako ne promenimo podešavanja
+servera, ovo znači da sesija neće nikad isteći na serveru. Ovo implicira da će aplikacije biti ranjiva na "replay" napade. Takođe, osetljive informacije ne bi trebalo stavljati u sesiju iz ovih razloga.
+
+Lak način da se izbegne ovo je da se sesija čuva u bazi. Ovo je lako izvesti u Rails-u uz pomoć:
+```
+  Project::Application.config.session_store :active_record_store
+```
+podešavanja unutar aplikacije. Ovim kažemo da se sesija čuva u bazi umesto u cookie-ju.
+
+#### Authentication
+Rails ne podržava autentifikaciju "out of the box", ali se ona može lako uvesti u aplikaciju uz pomoć
+gem-ova kao što su [Devise](https://github.com/plataformatec/devise) i [AuthLogic](https://github.com/binarylogic/authlogic).
+Razlike između ova dva su minimalne što se tiče bezbednosti. U našem projektu mi smo koristili Devise gem.
+Da bismo autentifikovali korisnika koristili smo autentifikaciju pre zvanja svake akcije koju imamo u aplikaciji.
+Ovo smo postigli stavljajući:
+```
+  class RandomController < ApplicationController
+    before_filter :authenticate_user
+```
+Filter pre svake akcije proverava da li je pravi korisnik ulogovan.
 ## 1. Injection
 
 #### References:
