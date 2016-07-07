@@ -4,6 +4,98 @@
 
 ## 9. Using Components With Known Vulnerabilities
 
+U 92 gem-a koja koristimo u api-ju pronadjeno je 10 ranjivosti:
+<table>
+<tr>
+<th>Oznaka</th>
+<th>Gem</th>
+<th>Kategorija</th>
+<th>Izvor</th>
+<th>Ozbiljnost</th> 
+</tr>
+
+<tr>
+<td>CVE-2015-7581</td>
+<td>rails (4.2.4)</td>
+<td>Resource Management</td>
+<td><a href="https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2015-7581">NIST NVD</a></td>
+<td>Severe</td>
+</tr>
+
+<tr>
+<td> CVE-2015-1820 / OSVDB-119878</td>
+<td>rest-client (1.6.7)</td>
+<td>Session Setting</td>
+<td><a href="https://github.com/rest-client/rest-client/issues/369">GitHub</a></td>
+<td>Severe</td>
+</tr>
+
+<tr>
+<td> CVE-2015-7576</td>
+<td>rails (4.2.4)</td>
+<td>Other</td>
+<td><a href="https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2015-7576">NIST NVD</a></td>
+<td>Moderate</td>
+</tr>
+
+<tr>
+<td> CVE-2015-7577</td>
+<td>rails (4.2.4)</td>
+<td>Other</td>
+<td><a href="https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2015-7577">NIST NVD</a></td>
+<td>Severe</td>
+</tr>
+
+<tr>
+<td> CVE-2015-7578</td>
+<td>rails-html-sanitizer (1.0.3)</td>
+<td>Cross-Site Scripting</td>
+<td><a href="https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2015-7578">NIST NVD</a></td>
+<td>Moderate</td>
+</tr>
+
+<tr>
+<td> CVE-2016-2098</td>
+<td>rails (4.2.4)</td>
+<td>Attribute Restriction</td>
+<td><a href="https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-2098">NIST NVD</a></td>
+<td>Critical</td>
+</tr>
+
+<tr>
+<td>CVE-2016-0753</td>
+<td>rails (4.2.4)</td>
+<td>Input Validation</td>
+<td><a href="https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-0753">NIST NVD</a></td>
+<td>Severe</td>
+</tr>
+
+<tr>
+<td>CVE-2015-3448 / OSVDB-117461</td>
+<td>rest-client (1.6.7)</td>
+<td>Information Disclosure</td>
+<td><a href="https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2015-3448">NIST NVD</a></td>
+<td>Moderate</td>
+</tr>
+
+<tr>
+<td>CVE-2016-0751</td>
+<td>rails (4.2.4)</td>
+<td>Resource Management</td>
+<td><a href="https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-0751">NIST NVD</a></td>
+<td>Severe</td>
+</tr>
+
+<tr>
+<td>CVE-2016-0752</td>
+<td>rails (4.2.4)</td>
+<td>File Access</td>
+<td><a href="https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-0752">NIST NVD</a></td>
+<td>Severe</td>
+</tr>
+
+</table>
+
 ## 8. Cross-Site Request Forgery
 
 ## 7. Missing Function Level Access Control
@@ -138,3 +230,6 @@ javljaju u kucanju takvog koda.
  - [Rails SQL Injection](http://rails-sqli.org/)
  - [Devise token auth](https://github.com/lynndylanhurley/devise_token_auth)
  - [Ruby on Rails Security Guide](http://guides.rubyonrails.org/security.html)
+ - [HAKIRI IO FACETS](https://hakiri.io/facets/)
+ - [GitHub](https://github.com/)
+ - [NIST NVD](https://nvd.nist.gov/)
