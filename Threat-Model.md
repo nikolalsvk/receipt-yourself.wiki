@@ -58,6 +58,14 @@ Aplikaciju ce koristiti vise manjih kompanija (preduzeca), sa dosta poslodavaca 
     <td>4</td>
     <td>Komunikacija Rails aplikacija sa Angular aplikacijom će se vršiti unutar jednog servera.</td>
   </tr>
+  <tr>
+    <td>5</td>
+    <td>Komunikacija Rails aplikacija sa <a href="https://github.com/aleksandarbos/receipt-yourself-external">aplikacijom poslovnog partnera i banke</a> će se vršiti putem HTTPS-a</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Genrisanje izveštaja će se vršit putem <a href="https://github.com/Besermenji/Report-Generator">Sinatra apliacije</a> za generisanje izveštaja. Komunikaija sa aplikacijom se odvija putem HTTPS-a</td>
+  </tr>
 </table>
 
 ## Entry Points
