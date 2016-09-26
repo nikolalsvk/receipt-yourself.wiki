@@ -1,4 +1,4 @@
-# OWASP Top 10 Analyze
+# OWASP Top 10 Analysis
 
 ## 10. Unvalidated Redirects and Forwards
 
